@@ -44,7 +44,8 @@
         const sendBtn = document.getElementById('sendBtn');
         const logoutBtn = document.getElementById('logoutBtn');
 
-        const wsUrl = `ws://${window.location.host}/ws?token=${token}`;
+        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const wsUrl = `${protocol}//${window.location.host}/ws?token=${token}`;
         let ws;
 
         function escapeHtml(text) {
