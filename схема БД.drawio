@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="NHDqQLyU72KKjl3OdIx7">
+    <mxGraphModel dx="975" dy="536" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pV9WY542P3ogOvptvrxn-1" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;rounded=1;fontSize=14;fontStyle=0;strokeWidth=2;resizeParent=0;resizeLast=1;shadow=0;dashed=0;align=center;arcSize=4;whiteSpace=wrap;html=1;" value="Users" vertex="1">
+          <mxGeometry height="100" width="260" x="120" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pV9WY542P3ogOvptvrxn-2" parent="pV9WY542P3ogOvptvrxn-1" style="align=left;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;fontSize=12;verticalAlign=top;resizable=0;rotatable=0;part=1;html=1;whiteSpace=wrap;" value="&lt;div&gt;id: INTEGER (PK, AUTOINCREMENT)&lt;/div&gt;&lt;div&gt;username: VARCHAR (UNIQUE, NOT NULL)&lt;/div&gt;&lt;div&gt;hashed_password: VARCHAR (NOT NULL)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="260" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="pV9WY542P3ogOvptvrxn-17" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;rounded=1;fontSize=14;fontStyle=0;strokeWidth=2;resizeParent=0;resizeLast=1;shadow=0;dashed=0;align=center;arcSize=4;whiteSpace=wrap;html=1;" value="Messages" vertex="1">
+          <mxGeometry height="120" width="420" x="120" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="pV9WY542P3ogOvptvrxn-18" parent="pV9WY542P3ogOvptvrxn-17" style="align=left;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;fontSize=12;verticalAlign=top;resizable=0;rotatable=0;part=1;html=1;whiteSpace=wrap;" value="&lt;div&gt;id: INTEGER (PK, AUTOINCREMENT)&lt;/div&gt;&lt;div&gt;username: VARCHAR (NOT NULL, FK)&lt;/div&gt;&lt;div&gt;text: VARCHAR (NOT NULL)&lt;/div&gt;&lt;div&gt;timestamp: DATETIME (NOT NULL, DEFAULT CURRENT_TIMESTAMP)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="420" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="pV9WY542P3ogOvptvrxn-19" edge="1" parent="1" source="pV9WY542P3ogOvptvrxn-2" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERoneToMany;rounded=0;entryX=0;entryY=0.429;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;" target="pV9WY542P3ogOvptvrxn-18" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="195" />
+              <mxPoint x="90" y="195" />
+              <mxPoint x="90" y="330" />
+            </Array>
+            <mxPoint x="110" y="190" as="sourcePoint" />
+            <mxPoint x="389.99999999999994" y="335.3599999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

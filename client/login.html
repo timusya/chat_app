@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход / Регистрация</title>
+    <style>
+        body { font-family: Arial; margin: 50px; }
+        .container { max-width: 300px; }
+        input, button { width: 100%; padding: 8px; margin: 5px 0; }
+        .error { color: red; margin-bottom: 10px; }
+        .toggle { color: blue; cursor: pointer; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 id="form-title">Вход</h2>
+        <div id="error" class="error"></div>
+        <input type="text" id="username" placeholder="Логин" required>
+        <input type="password" id="password" placeholder="Пароль" required>
+        <button id="submit-btn">Войти</button>
+        <p>
+            <span id="toggle-text" class="toggle">Зарегистрироваться</span>
+        </p>
+    </div>
+
+    <script>
+        let mode = 'login'; // login | register
+        const formTitle = document.getElementById('form-title');
+        const submitBtn = document.getElementById('submit-btn');
+        const toggleText = document.getElementById('toggle-text');
+        const errorDiv = document.getElementById('error');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+
+        function setMode(newMode) {
+            mode = newMode;
+            if (mode === 'login') {
+                formTitle.textContent = 'Вход';
+                submitBtn.textContent = 'Войти';
+                toggleText.textContent = 'Зарегистрироваться';
+            } else {
+                formTitle.textContent = 'Регистрация';
+                submitBtn.textContent = 'Зарегистрироваться';
+                toggleText.textContent = 'Войти';
+            }
+        }
+
+        toggleText.addEventListener('click', () => {
+            setMode(mode === 'login' ? 'register' : 'login');
+            errorDiv.textContent = '';
+        });
+
+        submitBtn.addEventListener('click', async () => {
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+            if (!username || !password) {
+                errorDiv.textContent = 'Заполните все поля';
+                return;
+            }
+
+            const url = mode === 'login' ? '/token' : '/register';
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.detail || 'Ошибка');
+                }
+
+                const data = await response.json();
+
+                if (mode === 'login') {
+                    localStorage.setItem('token', data.access_token);
+                    window.location.href = '/chat';
+                } else {
+                    errorDiv.style.color = 'green';
+                    errorDiv.textContent = 'Регистрация успешна! Теперь войдите.';
+                    setMode('login');
+                    usernameInput.value = '';
+                    passwordInput.value = '';
+                }
+            } catch (err) {
+                errorDiv.style.color = 'red';
+                errorDiv.textContent = err.message;
+            }
+        });
+    </script>
+</body>
+</html>

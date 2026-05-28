@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Онлайн чат</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        #messages {
+            border: 1px solid #ccc;
+            height: 300px;
+            overflow-y: scroll;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+        }
+        .username { color: red; font-weight: bold; }
+        .system { color: gray; font-style: italic; }
+        .input-area {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        #messageInput { flex: 1; padding: 8px; }
+        button { padding: 8px 16px; }
+    </style>
+</head>
+<body>
+    <h2>Добро пожаловать в онлайн чат!</h2>
+    <div id="messages"></div>
+    <div class="input-area">
+        <input type="text" id="messageInput" placeholder="Текст сообщения">
+        <button id="sendBtn">Отправить</button>
+        <button id="logoutBtn">Выйти из чата</button>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = '/login';
+        }
+
+        const messagesDiv = document.getElementById('messages');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        const wsUrl = `ws://${window.location.host}/ws?token=${token}`;
+        let ws;
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function addMessage(data) {
+            const msgDiv = document.createElement('div');
+            if (data.type === 'system') {
+                msgDiv.className = 'system';
+                msgDiv.textContent = data.text;
+            } else {
+                msgDiv.innerHTML = `<span class="username">${escapeHtml(data.username)}</span>: ${escapeHtml(data.text)}`;
+            }
+            messagesDiv.appendChild(msgDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function connect() {
+            ws = new WebSocket(wsUrl);
+
+            ws.onopen = () => {
+                console.log('Соединение установлено');
+            };
+
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                if (data.type === 'history') {
+                    // Загружаем историю
+                    data.data.forEach(msg => {
+                        const msgDiv = document.createElement('div');
+                        msgDiv.innerHTML = `<span class="username">${escapeHtml(msg.username)}</span>: ${escapeHtml(msg.text)}`;
+                        messagesDiv.appendChild(msgDiv);
+                    });
+                    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                } else {
+                    addMessage(data);
+                }
+            };
+
+            ws.onclose = () => {
+                console.log('Соединение закрыто');
+            };
+
+            ws.onerror = (error) => {
+                console.error('Ошибка WebSocket:', error);
+            };
+        }
+
+        function sendMessage() {
+            const text = messageInput.value.trim();
+            if (text && ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({ text }));
+                messageInput.value = '';
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            if (ws) ws.close();
+            localStorage.removeItem('token');
+            window.location.href = '/login';
+        });
+
+        connect();
+    </script>
+</body>
+</html>
